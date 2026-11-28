@@ -11,6 +11,8 @@ import {
   TrendingUp,
   Zap,
   Camera,
+  Disc,
+  PhoneCall,
 } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { ClusterGauge } from '../../components/common/ClusterGauge.jsx';
@@ -67,6 +69,17 @@ export function DashboardPage({ vehicle, onNavigate }) {
   // Nearest document expiry
   const nearestDoc = documents && documents.length > 0 ? documents[0] : null;
 
+  // 14-Day Tyre Pressure Nudge Calculation
+  const lastTyreCheck =
+    typeof window !== 'undefined'
+      ? localStorage.getItem('pitstop_last_tyre_check') || new Date().toISOString()
+      : new Date().toISOString();
+  const daysSinceTyre = Math.max(
+    0,
+    Math.floor((Date.now() - new Date(lastTyreCheck).getTime()) / (1000 * 60 * 60 * 24))
+  );
+  const isTyreDue = daysSinceTyre >= 14;
+
   return (
     <div className="space-y-4 pb-20 pt-2 px-4 max-w-md mx-auto">
       {/* Active Alerts Banner if any */}
@@ -96,6 +109,36 @@ export function DashboardPage({ vehicle, onNavigate }) {
             Fix <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </motion.div>
+      )}
+
+      {/* 14-Day Tyre Pressure Nudge Banner */}
+      {isTyreDue && (
+        <div
+          onClick={() => onNavigate('kerala-services')}
+          className="bg-carbon-900 border border-rose-500/40 rounded-2xl p-3.5 flex items-center justify-between shadow-lg cursor-pointer hover:border-rose-400 transition group"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+              <Disc className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="font-display font-bold text-xs text-rose-300 group-hover:text-amber-400 transition">
+                  Tyre Pressure Nudge ({daysSinceTyre}d ago)
+                </span>
+                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 font-bold uppercase">
+                  DUE
+                </span>
+              </div>
+              <p className="text-[10px] text-zinc-400 font-sans truncate">
+                Front: 24 PSI · Rear: 28 PSI. Low air drops mileage by ~15%.
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-mono text-amber-400 flex items-center shrink-0">
+            Check <ChevronRight className="w-4 h-4" />
+          </span>
+        </div>
       )}
 
       {/* Hero Cockpit Section: Large Animated Odometer */}
@@ -207,6 +250,32 @@ export function DashboardPage({ vehicle, onNavigate }) {
           </div>
           <span className="text-[11px] font-medium font-sans text-zinc-200">Log Fuel</span>
         </button>
+      </div>
+
+      {/* Kerala Parivahan Challan & TVS RSA Card */}
+      <div
+        onClick={() => onNavigate('kerala-services')}
+        className="bg-gradient-to-r from-carbon-900 via-carbon-900 to-carbon-900/90 border border-carbon-800 hover:border-cyan-500/40 rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition shadow-md group"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+            <PhoneCall className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="font-display font-bold text-xs text-zinc-100 group-hover:text-cyan-400 transition truncate">
+                Kerala Challans, TVS RSA & Tyres
+              </span>
+              <span className="text-[9px] font-mono font-black px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                KL-13
+              </span>
+            </div>
+            <p className="text-[10px] text-zinc-400 font-sans truncate">
+              MVD E-Challan checker, 24x7 RSA hotline & tyre air tracker
+            </p>
+          </div>
+        </div>
+        <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 shrink-0 ml-2" />
       </div>
 
       {/* OEM Maintenance Health Banner */}

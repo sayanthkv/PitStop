@@ -1,4 +1,4 @@
-import { Zap, Camera, Navigation, MapPin, Fuel, Wrench } from 'lucide-react';
+import { Zap, Camera, Navigation, MapPin, Fuel, Wrench, PhoneCall } from 'lucide-react';
 import { BottomSheet } from './BottomSheet.jsx';
 
 export function QuickActionModal({ isOpen, onClose, onSelectAction }) {
@@ -18,6 +18,13 @@ export function QuickActionModal({ isOpen, onClose, onSelectAction }) {
       color: 'from-indigo-500 to-indigo-600',
     },
     {
+      id: 'kerala-services',
+      title: 'Kerala Challans & TVS RSA',
+      description: 'Check MVD fines, 24x7 roadside helpline & tyre air',
+      icon: PhoneCall,
+      color: 'from-cyan-500 to-cyan-600',
+    },
+    {
       id: 'maintenance',
       title: 'TVS NTORQ OEM Health',
       description: 'Check component wear & DIY maintenance guides',
@@ -29,7 +36,7 @@ export function QuickActionModal({ isOpen, onClose, onSelectAction }) {
       title: 'Start GPS Ride',
       description: 'Live high-accuracy GPS tracking & route map',
       icon: Navigation,
-      color: 'from-cyan-500 to-cyan-600',
+      color: 'from-purple-500 to-purple-600',
     },
     {
       id: 'fuel',
@@ -43,7 +50,7 @@ export function QuickActionModal({ isOpen, onClose, onSelectAction }) {
       title: 'Park Here',
       description: 'Save parking spot with GPS & compass navigation',
       icon: MapPin,
-      color: 'from-purple-500 to-purple-600',
+      color: 'from-zinc-500 to-zinc-600',
     },
   ];
 

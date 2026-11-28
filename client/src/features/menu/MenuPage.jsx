@@ -11,6 +11,7 @@ import {
   Settings,
   ChevronRight,
   Sparkles,
+  PhoneCall,
 } from 'lucide-react';
 import { APP_CONFIG } from '../../lib/constants.js';
 
@@ -31,6 +32,14 @@ export function MenuPage({ onNavigate }) {
       icon: Camera,
       color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30',
       badge: 'AI OCR',
+    },
+    {
+      id: 'kerala-services',
+      title: 'Kerala Challans, TVS RSA & Tyres',
+      description: 'MVD Parivahan fines, 24x7 breakdown helpline & 14-day air cycle',
+      icon: PhoneCall,
+      color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
+      badge: 'KL-13',
     },
     {
       id: 'maintenance',
@@ -115,7 +124,7 @@ export function MenuPage({ onNavigate }) {
       {/* Primary Highlights Section */}
       <div className="space-y-2">
         <span className="text-[10px] font-mono text-zinc-500 tracking-wider uppercase font-bold px-1">
-          ★ New Advanced Features
+          ★ Advanced Features & Kerala Hub
         </span>
         {primaryFeatures.map((item) => {
           const Icon = item.icon;

@@ -4,13 +4,16 @@
   "description": "PitStop - Personal companion web app for TVS NTORQ scooter owner",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
   "workspaces": [
     "server",
     "client"
   ],
   "scripts": {
     "dev": "node scripts/dev.js",
-    "build": "cd client && npm install && npm run build",
+    "build": "npm --workspace=client run build",
     "start": "npm --workspace=server start",
     "test": "npm --workspace=server run test",
     "lint": "npm --workspace=server run lint && npm --workspace=client run lint",

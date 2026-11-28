@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "chmod -R +x node_modules/.bin ../node_modules/.bin 2>/dev/null || true; vite build",
+  "buildCommand": "vite build",
   "outputDirectory": "dist",
   "rewrites": [
     {

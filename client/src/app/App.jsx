@@ -27,10 +27,11 @@ import { ServicePage } from '../features/service/ServicePage.jsx';
 import { DocumentsPage } from '../features/documents/DocumentsPage.jsx';
 import { SettingsPage } from '../features/settings/SettingsPage.jsx';
 
-// Advanced Cockpit & AI Scanner Views
+// Advanced Cockpit, AI Scanner & Kerala Services Views
 import { CockpitPage } from '../features/cockpit/CockpitPage.jsx';
 import { ScannerPage } from '../features/scanner/ScannerPage.jsx';
 import { MaintenancePage } from '../features/maintenance/MaintenancePage.jsx';
+import { KeralaServicesPage } from '../features/kerala-services/KeralaServicesPage.jsx';
 
 // Code-split / lazy loaded views
 const LiveRideTracker = lazy(() =>
@@ -61,7 +62,7 @@ function MainApp() {
   const { vehicle, isLoading: isVehicleLoading, refetch: refetchVehicle } = useVehicle();
 
   const [authView, setAuthView] = useState('login'); // 'login' | 'register'
-  const [currentTab, setCurrentTab] = useState('home'); // 'home' | 'cockpit' | 'scanner' | 'maintenance' | 'odometer' | 'fuel' | 'rides' | 'rides/live' | 'rides/detail' | 'parking' | 'service' | 'documents' | 'bluetooth' | 'settings' | 'menu'
+  const [currentTab, setCurrentTab] = useState('home'); // 'home' | 'cockpit' | 'scanner' | 'kerala-services' | 'maintenance' | 'odometer' | 'fuel' | 'rides' | 'rides/live' | 'rides/detail' | 'parking' | 'service' | 'documents' | 'bluetooth' | 'settings' | 'menu'
   const [selectedRideId, setSelectedRideId] = useState(null);
   const [isQuickActionOpen, setIsQuickActionOpen] = useState(false);
   const [isAlertsOpen, setIsAlertsOpen] = useState(false);
@@ -101,6 +102,9 @@ function MainApp() {
         break;
       case 'scanner':
         setCurrentTab('scanner');
+        break;
+      case 'kerala-services':
+        setCurrentTab('kerala-services');
         break;
       case 'maintenance':
         setCurrentTab('maintenance');
@@ -157,8 +161,12 @@ function MainApp() {
             <ScannerPage onNavigate={(tab) => setCurrentTab(tab)} />
           )}
 
+          {currentTab === 'kerala-services' && (
+            <KeralaServicesPage onBack={() => setCurrentTab('home')} />
+          )}
+
           {currentTab === 'maintenance' && (
-            <MaintenancePage onNavigate={(tab) => setCurrentTab(tab)} />
+            <MaintenancePage />
           )}
 
           {currentTab === 'odometer' && <OdometerPage vehicle={vehicle} />}
