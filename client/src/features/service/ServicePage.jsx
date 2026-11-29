@@ -5,16 +5,19 @@ import { BottomSheet } from '../../components/common/BottomSheet.jsx';
 import { ClusterGauge } from '../../components/common/ClusterGauge.jsx';
 import { formatCurrency, formatDate } from '../../lib/formatters.js';
 import { SERVICE_TYPES } from '../../lib/constants.js';
+import { ServiceBillScannerModal } from '../../components/service/ServiceBillScannerModal.jsx';
 import {
   Plus,
   AlertTriangle,
   History,
   Sliders,
   Disc,
+  Sparkles,
 } from 'lucide-react';
 
 export function ServicePage({ vehicle }) {
   const queryClient = useQueryClient();
+  const [isBillScanOpen, setIsBillScanOpen] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isIntervalOpen, setIsIntervalOpen] = useState(false);
   const [isTyreBatteryOpen, setIsTyreBatteryOpen] = useState(false);
@@ -109,7 +112,7 @@ export function ServicePage({ vehicle }) {
   const isWarning = serviceDue?.status === 'warning';
 
   return (
-    <div className="space-y-4 pb-24 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* Service Due Hero Card */}
       <div className="bg-carbon-900 border border-carbon-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
         <div className="flex items-center justify-between mb-2">
@@ -178,15 +181,24 @@ export function ServicePage({ vehicle }) {
           </div>
         )}
 
-        <button
-          onClick={() => {
-            setServiceForm((prev) => ({ ...prev, odometer: vehicle?.currentOdometer || 0 }));
-            setIsAddOpen(true);
-          }}
-          className="w-full mt-4 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-cyan-500 text-carbon-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition"
-        >
-          <Plus className="w-4 h-4 stroke-[3]" /> Log Service Record
-        </button>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+          <button
+            onClick={() => setIsBillScanOpen(true)}
+            className="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-carbon-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-[0.98] transition"
+          >
+            <Sparkles className="w-4 h-4 stroke-[2.5]" /> Scan Service Bill (AI)
+          </button>
+
+          <button
+            onClick={() => {
+              setServiceForm((prev) => ({ ...prev, odometer: vehicle?.currentOdometer || 0 }));
+              setIsAddOpen(true);
+            }}
+            className="py-3 px-4 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-zinc-100 font-bold text-sm flex items-center justify-center gap-2 border border-carbon-700 active:scale-[0.98] transition"
+          >
+            <Plus className="w-4 h-4 stroke-[3] text-cyan-400" /> Manual Service Entry
+          </button>
+        </div>
       </div>
 
       {/* Tyre & Battery Status Strip */}
@@ -545,6 +557,13 @@ export function ServicePage({ vehicle }) {
           </button>
         </form>
       </BottomSheet>
+
+      {/* AI Service Bill Scanner Modal */}
+      <ServiceBillScannerModal
+        isOpen={isBillScanOpen}
+        onClose={() => setIsBillScanOpen(false)}
+        vehicle={vehicle}
+      />
     </div>
   );
 }

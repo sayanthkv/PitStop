@@ -125,23 +125,23 @@ export function KeralaServicesPage({ onBack }) {
   };
 
   return (
-    <div className="space-y-4 pb-28 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       {/* Top Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between pb-2 border-b border-carbon-800/80">
         <div>
-          <span className="text-[10px] font-mono font-bold tracking-widest text-amber-400 uppercase">
+          <span className="text-xs font-mono font-bold tracking-widest text-amber-400 uppercase">
             Kerala & TVS Essentials
           </span>
-          <h2 className="font-display font-black text-xl text-zinc-100 uppercase tracking-tight">
+          <h2 className="font-display font-black text-2xl sm:text-3xl text-zinc-100 uppercase tracking-tight">
             Challans, RSA & Tyres
           </h2>
         </div>
         {onBack && (
           <button
             onClick={onBack}
-            className="p-2 rounded-xl bg-carbon-900 border border-carbon-800 text-zinc-400 hover:text-white"
+            className="p-2.5 rounded-xl bg-carbon-900 border border-carbon-800 text-zinc-400 hover:text-white transition"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         )}
       </div>

@@ -17,12 +17,15 @@ import {
   Minus,
 } from 'lucide-react';
 
+import { ServiceBillScannerModal } from '../../components/service/ServiceBillScannerModal.jsx';
+
 export function ScannerPage({ onNavigate }) {
   const queryClient = useQueryClient();
   const { vehicle } = useVehicle();
 
   // Mode: 'odometer' | 'fuel'
   const [scanMode, setScanMode] = useState('odometer');
+  const [isBillModalOpen, setIsBillModalOpen] = useState(false);
 
   // Camera state
   const [isStreaming, setIsStreaming] = useState(false);
@@ -276,7 +279,7 @@ export function ScannerPage({ onNavigate }) {
   };
 
   return (
-    <div className="space-y-4 pb-28 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
       {/* Mode Switcher */}
       <div className="flex bg-carbon-900 p-1 rounded-2xl border border-carbon-800 shadow-md">
         <button
@@ -308,6 +311,15 @@ export function ScannerPage({ onNavigate }) {
         >
           <Fuel className="w-4 h-4" />
           Petrol Pump / Bill
+        </button>
+        <button
+          onClick={() => {
+            setIsBillModalOpen(true);
+          }}
+          className="flex-1 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition text-amber-400 hover:text-amber-300 bg-carbon-850 hover:bg-carbon-800 border border-amber-500/20 shadow-sm"
+        >
+          <Sparkles className="w-4 h-4 text-amber-400" />
+          Service Bill AI
         </button>
       </div>
 
@@ -592,6 +604,14 @@ export function ScannerPage({ onNavigate }) {
           </button>
         </div>
       )}
+
+      {/* AI Service Bill Scanner Modal */}
+      <ServiceBillScannerModal
+        isOpen={isBillModalOpen}
+        onClose={() => setIsBillModalOpen(false)}
+        vehicle={vehicle}
+        onSaved={() => onNavigate?.('maintenance')}
+      />
     </div>
   );
 }

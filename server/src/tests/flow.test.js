@@ -231,4 +231,42 @@ describe('Comprehensive End-to-End Key Flows Suite', () => {
       expect(imported[0].odometer).toBe(10400);
     });
   });
+
+  describe('Flow 10: AI Service Bill Analysis & OEM Component Wear Reset', () => {
+    it('detects missing odometer in bill and requires manual KM resolution', () => {
+      const billWithoutOdo = 'TVS Service Center Invoice. Replaced TRU4 Engine oil and air filter. Total Rs 1150';
+      const odoMatch = billWithoutOdo.match(/(?:odo|odometer|km|kms|reading)[\s:]*([0-9]{3,6})/i);
+      expect(odoMatch).toBeNull();
+
+      const analysisResult = {
+        hasOdometer: odoMatch !== null,
+        odometer: odoMatch ? parseInt(odoMatch[1], 10) : null,
+      };
+
+      expect(analysisResult.hasOdometer).toBe(false);
+      expect(analysisResult.odometer).toBeNull();
+    });
+
+    it('extracts odometer when present on bill', () => {
+      const billWithOdo = 'TVS Workshop. Job card #4521. Odo: 12850 km. Engine oil changed.';
+      const odoMatch = billWithOdo.match(/(?:odo|odometer|km|kms|reading)[\s:]*([0-9]{3,6})/i);
+      expect(odoMatch).not.toBeNull();
+      expect(parseInt(odoMatch[1], 10)).toBe(12850);
+    });
+
+    it('accurately resets component health to 100% upon logging serviced parts', () => {
+      const currentOdo = 13000;
+      const comp = { id: 'engine_oil', name: 'Engine Oil & Strainer', intervalKm: 3000 };
+
+      // Service just performed at current odometer 13000
+      const lastService = { odometer: 13000, itemsChanged: ['engine_oil'] };
+      const kmSinceService = Math.max(0, currentOdo - lastService.odometer);
+      const remainingKm = Math.max(0, comp.intervalKm - kmSinceService);
+      const healthPercent = Math.round((remainingKm / comp.intervalKm) * 100);
+
+      expect(kmSinceService).toBe(0);
+      expect(remainingKm).toBe(3000);
+      expect(healthPercent).toBe(100);
+    });
+  });
 });

@@ -187,7 +187,7 @@ export function ParkingPage({ vehicle }) {
     : 0;
 
   return (
-    <div className="space-y-4 pb-24 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       {/* "Park Here" Action Card */}
       <div className="bg-carbon-900 border border-carbon-800 rounded-2xl p-5 shadow-xl">
         <div className="flex items-center gap-2.5 mb-3">

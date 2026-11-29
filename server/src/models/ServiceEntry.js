@@ -53,6 +53,10 @@ const serviceEntrySchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    itemsChanged: {
+      type: [String],
+      default: [],
+    },
     receiptUrl: {
       type: String,
       default: null,

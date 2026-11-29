@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api.js';
 import { useVehicle } from '../../hooks/useVehicle.js';
+import { ServiceBillScannerModal } from '../../components/service/ServiceBillScannerModal.jsx';
 import {
   Wrench,
   CheckCircle2,
@@ -12,6 +13,7 @@ import {
   Disc,
   CircleDot,
   Battery,
+  Sparkles,
 } from 'lucide-react';
 
 // Official TVS NTORQ 125 OEM Maintenance Schedule Matrix
@@ -127,6 +129,7 @@ export function MaintenancePage() {
   const { vehicle } = useVehicle();
   const currentOdo = vehicle?.currentOdometer || 12450;
 
+  const [isBillScanOpen, setIsBillScanOpen] = useState(false);
   const [activeGuide, setActiveGuide] = useState(null);
   const [logModalComponent, setLogModalComponent] = useState(null);
   const [serviceCost, setServiceCost] = useState('450');
@@ -134,16 +137,25 @@ export function MaintenancePage() {
 
   // Fetch past service logs
   const { data: serviceHistory = [] } = useQuery({
-    queryKey: ['serviceHistory'],
-    queryFn: () => api.get('/service').then((res) => res.data?.data || []),
+    queryKey: ['serviceEntries'],
+    queryFn: () => api.get('/service').then((res) => res.entries || res.data?.entries || []),
   });
 
   // Calculate component wear based on current odometer
   const calculateComponentHealth = (comp) => {
     // Find last service record that mentions this component
-    const lastService = serviceHistory.find((s) =>
-      s.description?.toLowerCase().includes(comp.id.replace('_', ' '))
-    );
+    const lastService = serviceHistory.find((s) => {
+      const desc = (s.notes || s.description || '').toLowerCase();
+      const compKey = comp.id.replace('_', ' ').toLowerCase();
+      const compName = comp.name.toLowerCase();
+      const inItems =
+        Array.isArray(s.itemsChanged) &&
+        s.itemsChanged.some((i) => {
+          const itemStr = (typeof i === 'string' ? i : i.name || '').toLowerCase();
+          return itemStr.includes(comp.id) || itemStr.includes(compKey) || itemStr.includes(compName);
+        });
+      return desc.includes(compKey) || desc.includes(compName) || inItems;
+    });
 
     const kmSinceService = lastService
       ? Math.max(0, currentOdo - lastService.odometer)
@@ -188,7 +200,7 @@ export function MaintenancePage() {
   };
 
   return (
-    <div className="space-y-4 pb-28 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* Overall Health Score Hero */}
       <div className="bg-gradient-to-br from-carbon-900 to-carbon-950 border border-carbon-800 rounded-3xl p-5 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 -mr-6 -mt-6 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -236,6 +248,18 @@ export function MaintenancePage() {
           <span>Current ODO: <strong className="text-zinc-200">{currentOdo} km</strong></span>
           <span>Next Inspection: <strong className="text-amber-400">{(Math.floor(currentOdo / 3000) + 1) * 3000} km</strong></span>
         </div>
+
+        <div className="mt-3 pt-3 border-t border-carbon-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-zinc-400 font-sans">
+            Got a TVS workshop invoice? Upload it to auto-detect parts and update wear.
+          </p>
+          <button
+            onClick={() => setIsBillScanOpen(true)}
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-carbon-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 transition shrink-0"
+          >
+            <Sparkles className="w-4 h-4 stroke-[2.2]" /> Scan Service Bill (AI)
+          </button>
+        </div>
       </div>
 
       {successNote && (
@@ -245,17 +269,18 @@ export function MaintenancePage() {
         </div>
       )}
 
-      {/* OEM Component Breakdown */}
-      <div className="space-y-3">
+      {/* OEM Component Breakdown in Responsive 3-Column Grid */}
+      <div className="space-y-4">
         <div className="flex items-center justify-between px-1">
-          <h3 className="font-display font-bold text-sm text-zinc-100 uppercase tracking-wide">
-            OEM Maintenance Schedule
+          <h3 className="font-display font-black text-base text-zinc-100 uppercase tracking-wide">
+            OEM Factory Maintenance Schedule
           </h3>
-          <span className="text-[10px] font-mono text-zinc-400">
+          <span className="text-xs font-mono text-zinc-400">
             Factory TVS TRU4 Specs
           </span>
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {NTORQ_OEM_COMPONENTS.map((comp) => {
           const stats = calculateComponentHealth(comp);
           const Icon = comp.icon;
@@ -337,6 +362,7 @@ export function MaintenancePage() {
             </div>
           );
         })}
+        </div>
       </div>
 
       {/* DIY Guide Modal */}
@@ -427,6 +453,13 @@ export function MaintenancePage() {
           </div>
         </div>
       )}
+
+      {/* AI Service Bill Scanner Modal */}
+      <ServiceBillScannerModal
+        isOpen={isBillScanOpen}
+        onClose={() => setIsBillScanOpen(false)}
+        vehicle={vehicle}
+      />
     </div>
   );
 }

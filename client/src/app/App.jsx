@@ -136,6 +136,9 @@ function MainApp() {
           <Header
             vehicle={vehicle}
             onOpenAlerts={() => setIsAlertsOpen(true)}
+            currentTab={currentTab}
+            setTab={setCurrentTab}
+            onQuickAdd={() => setIsQuickActionOpen(true)}
           />
           <OfflineBanner />
           <InstallPrompt />

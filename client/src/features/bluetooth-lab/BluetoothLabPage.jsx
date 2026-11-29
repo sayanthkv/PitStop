@@ -292,7 +292,7 @@ export function BluetoothLabPage() {
   };
 
   return (
-    <div className="space-y-4 pb-24 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       {/* Unsupported Browser Friendly Notice */}
       {!isSupported && (
         <div className="bg-amber-950/20 border border-amber-500/40 rounded-2xl p-5 shadow-xl">

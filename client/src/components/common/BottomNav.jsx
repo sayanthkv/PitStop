@@ -10,7 +10,8 @@ export function BottomNav({ currentTab, setTab, onQuickAdd }) {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-carbon-950/95 backdrop-blur-lg border-t border-carbon-800 pb-safe">
+    // Hidden on desktop / wide screens (lg:hidden) because the top website navbar takes over
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-carbon-950/95 backdrop-blur-xl border-t border-carbon-800/90 pb-safe shadow-2xl">
       <div className="max-w-md mx-auto px-4 h-16 flex items-center justify-around relative">
         {tabs.map((tab) => {
           if (tab.isAction) {

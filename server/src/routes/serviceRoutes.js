@@ -8,7 +8,9 @@ import {
   updateServiceIntervals,
   getTyreBatteryRecords,
   addTyreBatteryRecord,
+  analyzeServiceBill,
 } from '../controllers/serviceController.js';
+import { uploadSingle } from '../middleware/upload.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -16,6 +18,7 @@ const router = express.Router();
 router.use(requireAuth);
 
 router.post('/', addServiceEntry);
+router.post('/analyze-bill', uploadSingle, analyzeServiceBill);
 router.get('/', getServiceEntries);
 router.get('/due', getServiceDue);
 router.get('/intervals', getServiceIntervals);

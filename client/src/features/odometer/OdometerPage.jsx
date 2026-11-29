@@ -91,7 +91,7 @@ export function OdometerPage({ vehicle }) {
   };
 
   return (
-    <div className="space-y-4 pb-24 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* 14-Day Nudge Banner */}
       {stats?.isNudgeActive && (
         <div className="bg-amber-950/20 border border-amber-500/40 rounded-xl p-3 flex items-center justify-between">

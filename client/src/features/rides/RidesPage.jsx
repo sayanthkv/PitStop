@@ -19,7 +19,7 @@ export function RidesPage({ onStartLiveRide, onSelectRide }) {
   });
 
   return (
-    <div className="space-y-4 pb-24 pt-2 px-4 max-w-md mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* Start Live Ride Call to Action */}
       <button
         onClick={onStartLiveRide}

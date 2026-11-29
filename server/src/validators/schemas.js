@@ -122,6 +122,7 @@ export const serviceEntrySchema = z.object({
   workshop: z.string().optional().default(''),
   cost: z.coerce.number().min(0),
   notes: z.string().optional().default(''),
+  itemsChanged: z.array(z.string()).optional().default([]),
   receiptUrl: z.string().nullable().optional(),
   nextDueKm: z.coerce.number().nullable().optional(),
   nextDueDate: z.string().or(z.date()).nullable().optional(),

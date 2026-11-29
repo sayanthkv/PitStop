@@ -1,44 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#121215" />
-      <stop offset="100%" stop-color="#09090b" />
+    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171923" />
+      <stop offset="100%" stop-color="#08090c" />
     </linearGradient>
-    <linearGradient id="amberGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="100%" stop-color="#ea580c" />
-    </linearGradient>
-    <linearGradient id="racingNeedle" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="favAmber" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f59e0b" />
-      <stop offset="100%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+    <linearGradient id="favRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#f97316" />
     </linearGradient>
   </defs>
-
-  <!-- Background rounded squircle -->
-  <rect width="512" height="512" rx="112" fill="url(#bg)" stroke="#27272a" stroke-width="6" />
-
-  <!-- Outer Speedometer Ring Arc -->
-  <path d="M 106 360 A 180 180 0 1 1 406 360" fill="none" stroke="#222227" stroke-width="26" stroke-linecap="round" />
-  
-  <!-- Active Speed Arc (Amber / Carbon Red) -->
-  <path d="M 106 360 A 180 180 0 0 1 350 140" fill="none" stroke="url(#amberGlow)" stroke-width="26" stroke-linecap="round" />
-
-  <!-- Speedometer Hash Marks -->
-  <line x1="130" y1="330" x2="148" y2="315" stroke="#71717a" stroke-width="4" stroke-linecap="round" />
-  <line x1="110" y1="256" x2="132" y2="256" stroke="#71717a" stroke-width="5" stroke-linecap="round" />
-  <line x1="148" y1="170" x2="168" y2="185" stroke="#71717a" stroke-width="4" stroke-linecap="round" />
-  <line x1="256" y1="102" x2="256" y2="128" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
-  <line x1="364" y1="170" x2="344" y2="185" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
-  <line x1="402" y1="256" x2="380" y2="256" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
-
-  <!-- Center Hub -->
-  <circle cx="256" cy="276" r="32" fill="#18181c" stroke="#3f3f46" stroke-width="6" />
-  <circle cx="256" cy="276" r="14" fill="url(#amberGlow)" />
-
-  <!-- Racing Pointer / Needle -->
-  <polygon points="256,268 360,180 256,284" fill="url(#racingNeedle)" filter="drop-shadow(0 0 8px rgba(245, 158, 11, 0.6))" />
-
-  <!-- Bold Brand Badge Text -->
-  <text x="256" y="385" font-family="sans-serif" font-weight="900" font-size="44" fill="#ffffff" text-anchor="middle" letter-spacing="6">PITSTOP</text>
-  <text x="256" y="418" font-family="sans-serif" font-weight="700" font-size="16" fill="#f59e0b" text-anchor="middle" letter-spacing="4">NTORQ TELEMETRY</text>
+  <rect x="3" y="3" width="122" height="122" rx="30" fill="url(#favBg)" stroke="#f59e0b" stroke-width="4.5" />
+  <!-- Bold high-visibility racing P -->
+  <polygon points="36,98 47,30 61,30 50,98" fill="url(#favAmber)" />
+  <path d="M 58 30 L 86 30 C 104 30 112 42 106 58 C 100 73 88 78 70 78 L 54 78 L 57 63 L 69 63 C 80 63 87 59 90 50 C 92 42 88 44 78 44 L 56 44 Z" fill="url(#favAmber)" />
+  <!-- Kinetic speed slash -->
+  <polygon points="62,84 92,84 87,94 60,94" fill="url(#favRed)" />
 </svg>
