@@ -288,24 +288,24 @@ export function MaintenancePage() {
           return (
             <div
               key={comp.id}
-              className="bg-carbon-900 border border-carbon-800 rounded-2xl p-4 shadow-md hover:border-carbon-700 transition"
+              className="bg-carbon-900 border border-carbon-800 rounded-2xl p-4 shadow-md hover:border-carbon-700 transition min-w-0"
             >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-3">
+              <div className="flex items-start justify-between gap-2.5 mb-2 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div className="w-10 h-10 rounded-xl bg-carbon-800 border border-carbon-700 flex items-center justify-center text-amber-400 shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="font-display font-bold text-sm text-zinc-100">
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-display font-bold text-sm text-zinc-100 truncate">
                       {comp.name}
                     </h4>
-                    <p className="text-[10px] font-mono text-zinc-400">
+                    <p className="text-[10px] font-mono text-zinc-400 truncate">
                       Interval: Every {comp.intervalKm.toLocaleString()} km
                     </p>
                   </div>
                 </div>
 
-                <div className="text-right">
+                <div className="text-right shrink-0">
                   <span
                     className={`font-mono font-bold text-base ${
                       stats.healthPercent >= 60

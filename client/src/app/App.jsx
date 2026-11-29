@@ -70,12 +70,34 @@ function MainApp() {
   // 1. Loading state
   if (isAuthLoading || (user && isVehicleLoading)) {
     return (
-      <div className="min-h-screen bg-carbon-950 flex flex-col items-center justify-center text-center p-4">
-        <div className="w-14 h-14 rounded-2xl bg-carbon-900 border border-carbon-700 flex items-center justify-center font-display font-black text-2xl text-amber-500 animate-pulse mb-3">
-          N
+      <div className="min-h-screen bg-carbon-950 flex flex-col items-center justify-center text-center p-4 overflow-hidden">
+        <div className="relative w-20 h-20 mb-5">
+          <div className="absolute inset-0 rounded-2xl bg-amber-500/20 blur-md animate-pulse" />
+          <svg
+            viewBox="0 0 128 128"
+            className="relative w-full h-full rounded-2xl shadow-2xl"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect width="128" height="128" rx="28" fill="#090a0f" stroke="#f59e0b" strokeWidth="4" />
+            <polygon points="36,98 47,30 61,30 50,98" fill="#f59e0b" />
+            <path
+              d="M 58 30 L 86 30 C 104 30 112 42 106 58 C 100 73 88 78 70 78 L 54 78 L 57 63 L 69 63 C 80 63 87 59 90 50 C 92 42 88 44 78 44 L 56 44 Z"
+              fill="#fbbf24"
+            />
+            <polygon points="62,84 92,84 87,94 60,94" fill="#ef4444" />
+          </svg>
         </div>
-        <p className="font-display font-bold text-sm tracking-widest text-zinc-300 uppercase">
-          Initializing NTORQ Cockpit...
+        <h3 className="font-display font-black text-xl tracking-[0.2em] text-zinc-100 uppercase">
+          PITSTOP
+        </h3>
+        <p className="font-mono font-bold text-xs tracking-widest text-amber-400 uppercase mt-1 mb-5">
+          TVS NTORQ TELEMETRY
+        </p>
+        <div className="w-36 h-1 bg-carbon-800 rounded-full overflow-hidden relative">
+          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-amber-500 to-amber-300 w-1/2 rounded-full animate-pulse" />
+        </div>
+        <p className="text-[11px] font-mono text-zinc-500 mt-3 tracking-wide">
+          SYNCHRONIZING TELEMETRY...
         </p>
       </div>
     );
@@ -129,7 +151,7 @@ function MainApp() {
   const isFullScreenView = currentTab === 'rides/live' || currentTab === 'cockpit';
 
   return (
-    <div className="min-h-screen bg-carbon-950 text-zinc-100 flex flex-col font-sans selection:bg-amber-500/30">
+    <div className="min-h-screen bg-carbon-950 text-zinc-100 flex flex-col font-sans selection:bg-amber-500/30 w-full max-w-full overflow-x-hidden">
       {/* Hide Header & BottomNav during Live High-Contrast Ride Mode or Cockpit HUD */}
       {!isFullScreenView && (
         <>

@@ -21,14 +21,14 @@ export function Header({
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-carbon-950/90 backdrop-blur-xl border-b border-carbon-800/80 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-carbon-950/95 backdrop-blur-xl border-b border-carbon-800/80 transition-all w-full max-w-full overflow-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
         {/* Brand & Vehicle Plate */}
         <div
           onClick={() => setTab('home')}
-          className="flex items-center gap-3 cursor-pointer group shrink-0"
+          className="flex items-center gap-2.5 cursor-pointer group shrink-0 min-w-0"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-400 p-0.5 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-400 p-0.5 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center shrink-0">
             <svg
               viewBox="0 0 128 128"
               className="w-full h-full rounded-[10px]"
@@ -43,27 +43,27 @@ export function Header({
               <polygon points="62,84 92,84 87,94 60,94" fill="#ef4444" />
             </svg>
           </div>
-          <div className="flex items-center gap-2.5">
-            <span className="font-display font-black text-lg tracking-wider text-zinc-100 group-hover:text-amber-400 transition-colors uppercase">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-display font-black text-base sm:text-lg tracking-wider text-zinc-100 group-hover:text-amber-400 transition-colors uppercase truncate">
               {APP_CONFIG.name}
             </span>
             {vehicle?.registrationNumber && (
-              <span className="text-[11px] font-mono uppercase bg-carbon-850 px-2 py-0.5 rounded-md text-amber-400 border border-amber-500/30 font-bold tracking-widest shadow-sm">
+              <span className="hidden sm:inline-block text-[11px] font-mono uppercase bg-carbon-850 px-2 py-0.5 rounded-md text-amber-400 border border-amber-500/30 font-bold tracking-widest shadow-sm shrink-0">
                 {vehicle.registrationNumber}
               </span>
             )}
           </div>
         </div>
 
-        {/* Clean, Simple Navbar (Just 4 primary links) */}
-        <nav className="hidden md:flex items-center gap-1 bg-carbon-900/60 p-1 rounded-xl border border-carbon-800">
+        {/* Clean, Simple Navbar (Just 4 primary links for tablet/desktop) */}
+        <nav className="hidden md:flex items-center gap-1 bg-carbon-900/60 p-1 rounded-xl border border-carbon-800 shrink-0">
           {navLinks.map((link) => {
             const isActive = currentTab === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => setTab(link.id)}
-                className={`px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
                   isActive
                     ? 'bg-amber-500 text-carbon-950 font-bold shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-carbon-800/50'
@@ -79,9 +79,10 @@ export function Header({
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={onQuickAdd}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-carbon-950 font-display font-bold text-xs uppercase tracking-wider shadow-sm active:scale-95 transition"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-carbon-950 font-display font-bold text-xs uppercase tracking-wider shadow-sm active:scale-95 transition"
+            aria-label="Add Action"
           >
-            <Plus className="w-3.5 h-3.5 stroke-[3]" />
+            <Plus className="w-4 h-4 stroke-[3]" />
             <span className="hidden sm:inline">Add</span>
           </button>
 

@@ -193,68 +193,68 @@ export function DashboardPage({ vehicle, onNavigate }) {
       {/* TOP COMMAND HERO SECTION: Full-Width Multi-Column Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Odometer Telemetry Cockpit (Spans 2 columns on Desktop) */}
-        <div className="lg:col-span-2 bg-gradient-to-br from-carbon-900 via-carbon-900 to-carbon-950 border border-carbon-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl flex flex-col justify-between">
+        <div className="lg:col-span-2 bg-gradient-to-br from-carbon-900 via-carbon-900 to-carbon-950 border border-carbon-800 rounded-3xl p-5 sm:p-8 relative overflow-hidden shadow-2xl flex flex-col justify-between min-w-0">
           <div className="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:20px_20px] opacity-25 pointer-events-none" />
           <div className="absolute top-0 right-0 -mr-12 -mt-12 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Top telemetry status bar */}
-          <div className="flex items-center justify-between mb-6 relative z-10">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 font-bold">
-                TVS NTORQ COCKPIT TELEMETRY
+          <div className="flex items-center justify-between mb-4 sm:mb-6 relative z-10 gap-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold truncate">
+                TVS NTORQ COCKPIT
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <span className="text-xs font-mono text-zinc-400 hidden sm:inline">
                 {vehicle?.nickname || 'Race Edition'}
               </span>
-              <span className="text-xs font-mono text-amber-400 bg-carbon-950 border border-amber-500/30 px-2.5 py-1 rounded-lg font-black tracking-widest shadow-inner">
+              <span className="text-xs font-mono text-amber-400 bg-carbon-950 border border-amber-500/30 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg font-black tracking-widest shadow-inner">
                 {vehicle?.registrationNumber || 'KL13AT4263'}
               </span>
             </div>
           </div>
 
           {/* Grand Odometer Number Display */}
-          <div className="my-6 text-center relative z-10">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 block mb-2 font-medium">
+          <div className="my-4 sm:my-6 text-center relative z-10 max-w-full overflow-hidden">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-zinc-400 block mb-1.5 sm:mb-2 font-medium">
               Total Distance Traveled
             </span>
-            <div className="flex items-baseline justify-center gap-2">
-              <span className="font-mono font-black text-6xl sm:text-7xl lg:text-8xl text-zinc-100 tracking-tight drop-shadow-[0_0_40px_rgba(245,158,11,0.15)]">
+            <div className="flex items-baseline justify-center gap-1.5 sm:gap-2 max-w-full overflow-hidden">
+              <span className="font-mono font-black text-5xl sm:text-7xl lg:text-8xl text-zinc-100 tracking-tight drop-shadow-[0_0_40px_rgba(245,158,11,0.15)] truncate">
                 {formatKm(currentOdo)}
               </span>
-              <span className="font-display font-black text-2xl sm:text-3xl text-amber-500">
+              <span className="font-display font-black text-xl sm:text-3xl text-amber-500 shrink-0">
                 KM
               </span>
             </div>
 
             {/* Weekly & Monthly Stat Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-6">
-              <div className="px-4 py-2 rounded-2xl bg-carbon-950/80 border border-carbon-800 text-xs font-mono">
-                <span className="text-zinc-500 block text-[10px] uppercase">This Week</span>
-                <strong className="text-emerald-400 text-sm">+{odoStats?.weekKm ?? 0} km</strong>
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mt-5 sm:mt-6">
+              <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-carbon-950/80 border border-carbon-800 text-xs font-mono">
+                <span className="text-zinc-500 block text-[9px] sm:text-[10px] uppercase">This Week</span>
+                <strong className="text-emerald-400 text-xs sm:text-sm">+{odoStats?.weekKm ?? 0} km</strong>
               </div>
-              <div className="px-4 py-2 rounded-2xl bg-carbon-950/80 border border-carbon-800 text-xs font-mono">
-                <span className="text-zinc-500 block text-[10px] uppercase">This Month</span>
-                <strong className="text-amber-400 text-sm">+{odoStats?.monthKm ?? 0} km</strong>
+              <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-carbon-950/80 border border-carbon-800 text-xs font-mono">
+                <span className="text-zinc-500 block text-[9px] sm:text-[10px] uppercase">This Month</span>
+                <strong className="text-amber-400 text-xs sm:text-sm">+{odoStats?.monthKm ?? 0} km</strong>
               </div>
-              <div className="px-4 py-2 rounded-2xl bg-carbon-950/80 border border-carbon-800 text-xs font-mono">
-                <span className="text-zinc-500 block text-[10px] uppercase">Daily Average</span>
-                <strong className="text-cyan-400 text-sm">~{odoStats?.avgDailyKm ?? 18} km/day</strong>
+              <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-carbon-950/80 border border-carbon-800 text-xs font-mono">
+                <span className="text-zinc-500 block text-[9px] sm:text-[10px] uppercase">Daily Avg</span>
+                <strong className="text-cyan-400 text-xs sm:text-sm">~{odoStats?.avgDailyKm ?? 18} km/d</strong>
               </div>
             </div>
           </div>
 
           {/* Bottom Card Footer */}
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-500 pt-4 border-t border-carbon-800/80 relative z-10">
-            <span className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+          <div className="flex flex-wrap items-center justify-between text-xs font-mono text-zinc-500 pt-3 sm:pt-4 border-t border-carbon-800/80 gap-2 relative z-10">
+            <span className="flex items-center gap-1.5 truncate">
+              <Calendar className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
               Purchase: {vehicle?.purchaseDate ? new Date(vehicle.purchaseDate).toLocaleDateString() : 'Active'}
             </span>
             <button
               onClick={() => onNavigate('odometer')}
-              className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 transition"
+              className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 transition shrink-0"
             >
               Timeline History <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -262,14 +262,14 @@ export function DashboardPage({ vehicle, onNavigate }) {
         </div>
 
         {/* Live Fuel & Range Telemetry Hub (1 column on Desktop) */}
-        <div className="bg-gradient-to-br from-carbon-900 via-carbon-900 to-carbon-950 border border-carbon-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 font-bold flex items-center gap-1.5">
-              <Fuel className="w-4 h-4 text-amber-500" />
+        <div className="bg-gradient-to-br from-carbon-900 via-carbon-900 to-carbon-950 border border-carbon-800 rounded-3xl p-5 sm:p-8 relative overflow-hidden shadow-2xl flex flex-col justify-between min-w-0">
+          <div className="flex items-center justify-between mb-4 gap-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 font-bold flex items-center gap-1.5 truncate">
+              <Fuel className="w-4 h-4 text-amber-500 shrink-0" />
               Fuel Telemetry
             </span>
             <span
-              className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
+              className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase shrink-0 ${
                 fuelPercentage <= 20
                   ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30 animate-pulse'
                   : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
@@ -283,7 +283,7 @@ export function DashboardPage({ vehicle, onNavigate }) {
           <div className="my-auto py-4 flex flex-col items-center justify-center text-center">
             <ClusterGauge
               value={fuelPercentage}
-              size={140}
+              size={135}
               strokeWidth={10}
               title="EST. LEVEL"
               unit="%"
@@ -350,57 +350,57 @@ export function DashboardPage({ vehicle, onNavigate }) {
       </div>
 
       {/* MID SECTION: Kerala MVD & TVS OEM Health Side-by-Side Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         {/* Kerala Parivahan Challans & TVS RSA Card */}
         <div
           onClick={() => onNavigate('kerala-services')}
-          className="bg-gradient-to-br from-carbon-900 to-carbon-950 border border-carbon-800 hover:border-cyan-500/50 rounded-3xl p-5 sm:p-6 flex items-center justify-between cursor-pointer active:scale-[0.99] transition shadow-xl group"
+          className="bg-gradient-to-br from-carbon-900 to-carbon-950 border border-carbon-800 hover:border-cyan-500/50 rounded-3xl p-4 sm:p-6 flex items-center justify-between cursor-pointer active:scale-[0.99] transition shadow-xl group min-w-0"
         >
-          <div className="flex items-center gap-4 min-w-0">
-            <div className="w-13 h-13 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <PhoneCall className="w-6 h-6 stroke-[2.2]" />
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+            <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <PhoneCall className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="font-display font-black text-base text-zinc-100 group-hover:text-cyan-400 transition truncate">
-                  Kerala Challans, TVS RSA & Tyres
+                <span className="font-display font-black text-sm sm:text-base text-zinc-100 group-hover:text-cyan-400 transition truncate">
+                  Kerala Challans, RSA & Tyres
                 </span>
-                <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 shrink-0">
+                <span className="text-[9px] sm:text-[10px] font-mono font-black px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 shrink-0">
                   KL-13
                 </span>
               </div>
-              <p className="text-xs text-zinc-400 font-sans mt-1">
-                MoRTH camera fine lookup, 24x7 TVS roadside helpline, and 14-day pressure cycle.
+              <p className="text-xs text-zinc-400 font-sans mt-0.5 line-clamp-2">
+                MoRTH camera fine lookup, 24x7 TVS roadside helpline & 14-day tyre air nudge.
               </p>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-zinc-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-1 shrink-0 ml-3" />
+          <ChevronRight className="w-5 h-5 text-zinc-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-1 shrink-0 ml-2" />
         </div>
 
         {/* OEM Maintenance Health Banner */}
         <div
           onClick={() => onNavigate('maintenance')}
-          className="bg-gradient-to-br from-carbon-900 to-carbon-950 border border-carbon-800 hover:border-emerald-500/50 rounded-3xl p-5 sm:p-6 flex items-center justify-between cursor-pointer active:scale-[0.99] transition shadow-xl group"
+          className="bg-gradient-to-br from-carbon-900 to-carbon-950 border border-carbon-800 hover:border-emerald-500/50 rounded-3xl p-4 sm:p-6 flex items-center justify-between cursor-pointer active:scale-[0.99] transition shadow-xl group min-w-0"
         >
-          <div className="flex items-center gap-4 min-w-0">
-            <div className="w-13 h-13 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Wrench className="w-6 h-6 stroke-[2.2]" />
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+            <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <Wrench className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="font-display font-black text-base text-zinc-100 group-hover:text-amber-400 transition truncate">
-                  TVS NTORQ OEM Health Index
+                <span className="font-display font-black text-sm sm:text-base text-zinc-100 group-hover:text-amber-400 transition truncate">
+                  TVS NTORQ OEM Health
                 </span>
-                <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
+                <span className="text-[9px] sm:text-[10px] font-mono font-black px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
                   94% OK
                 </span>
               </div>
-              <p className="text-xs text-zinc-400 font-sans mt-1">
+              <p className="text-xs text-zinc-400 font-sans mt-0.5 line-clamp-2">
                 TRU4 Synthetic 10W-30 specs, CVT belt wear & step-by-step DIY guides.
               </p>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-zinc-500 group-hover:text-amber-400 transition-transform group-hover:translate-x-1 shrink-0 ml-3" />
+          <ChevronRight className="w-5 h-5 text-zinc-500 group-hover:text-amber-400 transition-transform group-hover:translate-x-1 shrink-0 ml-2" />
         </div>
       </div>
 
@@ -450,52 +450,52 @@ export function DashboardPage({ vehicle, onNavigate }) {
         {latestParking && (
           <div
             onClick={() => onNavigate('parking')}
-            className="bg-carbon-900 border border-carbon-800 rounded-3xl p-5 flex items-center justify-between cursor-pointer hover:border-carbon-700 active:scale-[0.99] transition shadow-lg"
+            className="bg-carbon-900 border border-carbon-800 rounded-3xl p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:border-carbon-700 active:scale-[0.99] transition shadow-lg min-w-0"
           >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
-                <MapPin className="w-6 h-6" />
+            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <div className="min-w-0">
-                <p className="text-[10px] font-mono uppercase text-zinc-500 font-bold tracking-wider">
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-mono uppercase text-zinc-500 font-bold tracking-wider truncate">
                   Last Parked Location
                 </p>
                 <p className="font-display font-bold text-sm text-zinc-100 truncate mt-0.5">
                   {latestParking.note || 'Saved Parking Spot'}
                 </p>
-                <span className="text-xs text-zinc-400 font-sans">
+                <span className="text-xs text-zinc-400 font-sans truncate block">
                   {new Date(latestParking.parkedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   {' · '}
                   {latestParking.isPickedUp ? 'Picked up' : 'Parked'}
                 </span>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold text-cyan-400 flex items-center gap-1 shrink-0 ml-3">
-              Find Scooter <ChevronRight className="w-4 h-4" />
+            <span className="text-xs font-mono font-bold text-cyan-400 flex items-center gap-1 shrink-0 ml-2">
+              <span className="hidden sm:inline">Find Scooter</span> <ChevronRight className="w-4 h-4" />
             </span>
           </div>
         )}
 
-        <div className="bg-carbon-900 border border-carbon-800 rounded-3xl p-5 flex items-center justify-between">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 font-display font-black text-lg">
+        <div className="bg-carbon-900 border border-carbon-800 rounded-3xl p-4 sm:p-5 flex items-center justify-between min-w-0">
+          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 font-display font-black text-base sm:text-lg">
               125
             </div>
-            <div>
-              <p className="text-[10px] font-mono uppercase text-zinc-500 font-bold tracking-wider">
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-mono uppercase text-zinc-500 font-bold tracking-wider truncate">
                 Vehicle Specifications
               </p>
-              <h4 className="font-display font-bold text-sm text-zinc-100 mt-0.5">
+              <h4 className="font-display font-bold text-sm text-zinc-100 mt-0.5 truncate">
                 TVS NTORQ 125 3V CVTi Engine
               </h4>
-              <p className="text-xs text-zinc-400 font-sans">
-                Max Power: 9.38 PS @ 7000 RPM · Tank: {vehicle?.tankCapacity || 5.8} Litres
+              <p className="text-xs text-zinc-400 font-sans truncate">
+                Max Power: 9.38 PS @ 7000 RPM · Tank: {vehicle?.tankCapacity || 5.8}L
               </p>
             </div>
           </div>
           <button
             onClick={() => onNavigate('settings')}
-            className="p-2.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-zinc-400 hover:text-white transition"
+            className="p-2 sm:p-2.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-zinc-400 hover:text-white transition shrink-0 ml-2"
             title="Vehicle Settings"
           >
             <ChevronRight className="w-4 h-4" />
