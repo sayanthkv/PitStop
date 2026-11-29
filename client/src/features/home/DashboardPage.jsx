@@ -128,31 +128,31 @@ export function DashboardPage({ vehicle, onNavigate }) {
   ];
 
   return (
-    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="space-y-6 pb-28 lg:pb-12 pt-4 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full overflow-x-hidden">
       {/* Active Alerts & Nudges Bar */}
-      <div className="space-y-3">
+      <div className="space-y-3 w-full">
         {alertsData && alertsData.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-carbon-900 border border-amber-500/40 rounded-2xl p-4 flex items-center justify-between shadow-lg"
+            className="bg-carbon-900 border border-amber-500/40 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2.5 sm:gap-4 shadow-lg min-w-0 w-full"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
               <span className="p-2 rounded-xl bg-amber-500/15 text-amber-400 shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </span>
-              <div className="min-w-0">
-                <p className="font-display font-bold text-sm text-zinc-100 truncate">
+              <div className="min-w-0 flex-1">
+                <p className="font-display font-bold text-xs sm:text-sm text-zinc-100 truncate">
                   {alertsData[0].title}
                 </p>
-                <p className="text-xs text-zinc-400 font-sans truncate">
+                <p className="text-[11px] sm:text-xs text-zinc-400 font-sans truncate">
                   {alertsData[0].message}
                 </p>
               </div>
             </div>
             <button
               onClick={() => onNavigate(alertsData[0].link ? alertsData[0].link.replace('/', '') : 'menu')}
-              className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-xs font-mono font-bold text-amber-400 border border-amber-500/30 flex items-center gap-1 shrink-0 ml-4 transition"
+              className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-xs font-mono font-bold text-amber-400 border border-amber-500/30 flex items-center gap-1 shrink-0 transition active:scale-95"
             >
               Fix <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -163,28 +163,28 @@ export function DashboardPage({ vehicle, onNavigate }) {
         {isTyreDue && (
           <div
             onClick={() => onNavigate('kerala-services')}
-            className="bg-gradient-to-r from-rose-950/40 via-carbon-900 to-carbon-900 border border-rose-500/40 rounded-2xl p-4 flex items-center justify-between shadow-xl cursor-pointer hover:border-rose-400 transition group"
+            className="bg-gradient-to-r from-rose-950/40 via-carbon-900 to-carbon-900 border border-rose-500/40 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2.5 sm:gap-4 shadow-xl cursor-pointer hover:border-rose-400 transition group min-w-0 w-full"
           >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
                 <Disc className="w-5 h-5 stroke-[2.2]" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-display font-bold text-sm text-rose-200 group-hover:text-amber-400 transition">
-                    Tyre Pressure Inspection Due ({daysSinceTyre} days elapsed)
+                  <span className="font-display font-bold text-xs sm:text-sm text-rose-200 group-hover:text-amber-400 transition truncate">
+                    Tyre Pressure Inspection Due ({daysSinceTyre}d)
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold uppercase border border-rose-500/30">
-                    ACTION NEEDED
+                  <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold uppercase border border-rose-500/30 shrink-0">
+                    AIR
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 font-sans mt-0.5">
-                  TVS NTORQ OEM: Front 24 PSI · Rear 28 PSI (32 PSI pillion). Under-inflated tyres drop mileage by ~15%.
+                <p className="text-[11px] sm:text-xs text-zinc-400 font-sans mt-0.5 truncate">
+                  TVS NTORQ OEM: Front 24 PSI · Rear 28 PSI (32 PSI pillion)
                 </p>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold text-amber-400 flex items-center gap-1 shrink-0 ml-4">
-              Check Tyres <ChevronRight className="w-4 h-4" />
+            <span className="text-xs font-mono font-bold text-amber-400 flex items-center gap-1 shrink-0">
+              <span className="hidden sm:inline">Check</span> <ChevronRight className="w-4 h-4" />
             </span>
           </div>
         )}
@@ -220,9 +220,9 @@ export function DashboardPage({ vehicle, onNavigate }) {
             <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-zinc-400 block mb-1.5 sm:mb-2 font-medium">
               Total Distance Traveled
             </span>
-            <div className="flex items-baseline justify-center gap-1.5 sm:gap-2 max-w-full overflow-hidden">
+            <div className="flex items-baseline justify-center gap-2 max-w-full overflow-hidden">
               <span className="font-mono font-black text-5xl sm:text-7xl lg:text-8xl text-zinc-100 tracking-tight drop-shadow-[0_0_40px_rgba(245,158,11,0.15)] truncate">
-                {formatKm(currentOdo)}
+                {Number(currentOdo || 0).toLocaleString('en-IN')}
               </span>
               <span className="font-display font-black text-xl sm:text-3xl text-amber-500 shrink-0">
                 KM
